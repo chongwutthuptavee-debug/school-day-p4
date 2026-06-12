@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Day | English P.4</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffe6f5,#dff8ff);
+color:#333;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.screen{
+display:none;
+animation:fade .6s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1}
+}
+
+.card{
+background:white;
+padding:28px;
+border-radius:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+margin-top:20px;
+}
+
+.hero{
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+color:#ff4d88;
+}
+
+.hero p{
+margin:12px;
+font-size:1.2rem;
+}
+
+.hero-img{
+font-size:120px;
+}
+
+.btn{
+background:#ff6fa8;
+color:white;
+border:none;
+padding:14px 28px;
+border-radius:16px;
+cursor:pointer;
+font-size:18px;
+margin-top:20px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.lesson{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.table{
+width:100%;
+border-collapse:collapse;
+}
+
+.table th{
+background:#ff87b5;
+color:white;
+}
+
+.table td,.table th{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+.note{
+background:#fff5c2;
+padding:18px;
+border-radius:16px;
+}
+
+.quiz-box{
+margin-top:20px;
+}
+
+.option{
+background:#eef8ff;
+padding:15px;
+border-radius:12px;
+margin:10px 0;
+cursor:pointer;
+}
+
+.option:hover{
+background:#ccecff;
+}
+
+.correct{
+background:#a6f3bf!important;
+}
+
+.wrong{
+background:#ffb0b0!important;
+}
+
+.score{
+font-size:56px;
+color:#ff4d88;
+}
+
+.result-msg{
+font-size:22px;
+margin-top:10px;
+}
+
+@media(max-width:700px){
+.lesson{
+grid-template-columns:1fr;
+}
+.hero h1{
+font-size:2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="screen active">
+
+<div class="card hero">
+
+<div class="hero-img">🏫📚✨</div>
+
+<h1>School Day</h1>
+
+<p>English for Grade 4</p>
+
+<p>เรียนรู้กิจวัตรประจำวันในโรงเรียนเป็นภาษาอังกฤษ</p>
+
+<button class="btn"
+onclick="show('lesson')">
+Start Learning
+</button>
+
+</div>
+
+</section>
+
+<!-- LESSON -->
+<section id="lesson" class="screen">
+
+<div class="card">
+
+<h2>📚 What do students do at school?</h2>
+
+<br>
+
+<div class="lesson">
+
+<div>
+
+<table class="table">
+
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+
+<tr>
+<td>08:00</td>
+<td>Arrive at school</td>
+</tr>
+
+<tr>
+<td>09:00</td>
+<td>Study English</td>
+</tr>
+
+<tr>
+<td>12:00</td>
+<td>Have lunch</td>
+</tr>
+
+<tr>
+<td>14:00</td>
+<td>Play sports</td>
+</tr>
+
+<tr>
+<td>15:30</td>
+<td>Go home</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="note">
+
+<h3>⭐ Useful Sentences</h3>
+
+<br>
+
+<p>I go to school.</p>
+
+<p>I study English.</p>
+
+<p>I have lunch.</p>
+
+<p>I play with my friends.</p>
+
+<p>I go home.</p>
+
+<br>
+
+<div style="font-size:90px;text-align:center;">
+🧒🏫
+</div>
+
+</div>
+
+</div>
+
+<center>
+<button class="btn"
+onclick="startQuiz()">
+Take Quiz
+</button>
+</center>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+
+<div class="card">
+
+<h2 id="qText"></h2>
+
+<div id="options"></div>
+
+</div>
+
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen">
+
+<div class="card hero">
+
+<h2>Your Score</h2>
+
+<div class="score" id="score"></div>
+
+<div class="result-msg"
+id="message"></div>
+
+<button class="btn"
+onclick="location.reload()">
+Play Again
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+const questions=[
+
+{
+q:"What do students do at 12:00?",
+choices:[
+"Have lunch",
+"Play football",
+"Go home",
+"Study"
+],
+answer:0
+},
+
+{
+q:"What subject do students study?",
+choices:[
+"Math",
+"Science",
+"English",
+"Music"
+],
+answer:2
+},
+
+{
+q:"What time do students arrive at school?",
+choices:[
+"08:00",
+"10:00",
+"12:00",
+"15:30"
+],
+answer:0
+},
+
+{
+q:"What do students do at 14:00?",
+choices:[
+"Eat",
+"Play sports",
+"Sleep",
+"Read"
+],
+answer:1
+},
+
+{
+q:"Which sentence is correct?",
+choices:[
+"I have lunch.",
+"I lunch have.",
+"Have I lunch.",
+"Lunch I."
+],
+answer:0
+}
+
+];
+
+let current=0;
+let score=0;
+
+function show(id){
+
+document
+.querySelectorAll(".screen")
+.forEach(s=>s.classList.remove("active"));
+
+document
+.getElementById(id)
+.classList.add("active");
+
+}
+
+function startQuiz(){
+
+current=0;
+score=0;
+
+show("quiz");
+
+render();
+
+}
+
+function render(){
+
+const q=questions[current];
+
+document
+.getElementById("qText")
+.innerHTML=
+`Question ${current+1}/5<br><br>${q.q}`;
+
+const box=
+document.getElementById("options");
+
+box.innerHTML="";
+
+q.choices.forEach((c,i)=>{
+
+const div=
+document.createElement("div");
+
+div.className="option";
+
+div.innerHTML=c;
+
+div.onclick=()=>{
+
+if(i===q.answer){
+
+div.classList.add("correct");
+
+score++;
+
+}else{
+
+div.classList.add("wrong");
+
+}
+
+setTimeout(()=>{
+
+current++;
+
+if(current<questions.length){
+
+render();
+
+}else{
+
+finish();
+
+}
+
+},700);
+
+};
+
+box.appendChild(div);
+
+});
+
+}
+
+function finish(){
+
+show("result");
+
+document
+.getElementById("score")
+.innerHTML=
+`${score}/5`;
+
+let msg="";
+
+if(score===5){
+
+msg=
+"🌟 Excellent! You know School Day very well!";
+
+}else if(score>=3){
+
+msg=
+"😊 Good job! Review and try again.";
+
+}else{
+
+msg=
+"📘 Keep practicing English every day!";
+
+}
+
+document
+.getElementById("message")
+.innerHTML=msg;
+
+}
+
+</script>
+
+</body>
+</html>
